@@ -1,0 +1,17 @@
+services:
+  garantiya:
+    build: .
+    image: garantiya:0.1.0
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SEED_DEMO: "0"
+      HOST: 0.0.0.0
+      PORT: "4180"
+      DB_PATH: /app/data/garantiya.sqlite
+      UPLOAD_DIR: /app/data/uploads
+    ports:
+      - "127.0.0.1:4180:4180"
+    volumes:
+      - ./data:/app/data

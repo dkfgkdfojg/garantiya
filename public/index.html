@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Гарантия — кабинет подрядчика</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="app-body">
+  <div id="boot" class="boot">Загружаем кабинет…</div>
+
+  <section id="login-view" class="login-shell" hidden>
+    <div class="login-card">
+      <aside class="login-aside">
+        <a class="brand" href="/" aria-label="Гарантия">
+          <span class="brand-mark">Г</span>
+          <span>
+            <span class="brand-name">Гарантия</span>
+            <span class="brand-sub">сервис-деск подрядчика</span>
+          </span>
+        </a>
+        <h1>Заявки на гарантию<br>под контролем.</h1>
+        <div class="rule"></div>
+        <p>Клиент присылает проблему и фото по ссылке. Компания ведёт статусы, комментарии и историю — без переписок в мессенджерах.</p>
+      </aside>
+      <div class="login-form">
+        <h2>Вход в кабинет</h2>
+        <p>Доступ только для сотрудников компании.</p>
+        <div id="login-error" class="notice notice-error login-error" hidden></div>
+        <form id="login-form" autocomplete="on">
+          <label class="field">
+            <span>Email</span>
+            <input class="input" type="email" name="email" autocomplete="username" required maxlength="200" placeholder="you@company.ru">
+          </label>
+          <label class="field">
+            <span>Пароль</span>
+            <input class="input" type="password" name="password" autocomplete="current-password" required maxlength="200" placeholder="••••••••••">
+          </label>
+          <button class="btn btn-accent" type="submit" id="login-submit">Войти</button>
+        </form>
+        <p class="login-foot">Сессия хранится в защищённой cookie и действует 8 часов.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark">Г</span>
+          <span>
+            <span class="brand-name">Гарантия</span>
+            <span class="brand-sub" id="company-name">кабинет подрядчика</span>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <div class="user-chip">
+            <span class="avatar" id="user-initial">Г</span>
+            <span class="email" id="user-email"></span>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="logout-btn">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <aside class="rail">
+        <section class="rail-card">
+          <h3>Сводка</h3>
+          <div class="stat-grid">
+            <div class="stat-card"><b id="stat-open">—</b><span>открытых</span></div>
+            <div class="stat-card alert"><b id="stat-overdue">—</b><span>просроченных</span></div>
+            <div class="stat-card"><b id="stat-total">—</b><span>всего заявок</span></div>
+            <div class="stat-card"><b id="stat-overdue-days">7</b><span>дней до просрочки</span></div>
+          </div>
+          <p class="small muted mt-10">Просроченные — открытые заявки без изменений дольше указанного срока.</p>
+        </section>
+
+        <section class="rail-card">
+          <h3>Публичная ссылка</h3>
+          <div class="public-link">
+            <code id="public-link-text">Загрузка…</code>
+            <div class="public-link-actions">
+              <button class="btn btn-soft btn-sm" type="button" id="copy-link">Скопировать</button>
+              <a class="btn btn-ghost btn-sm" id="open-link" href="#" target="_blank" rel="noopener">Открыть</a>
+            </div>
+          </div>
+          <p class="small muted mt-10">Отправьте эту ссылку клиенту. Токен не показывается в списке заявок.</p>
+        </section>
+
+        <section class="rail-card">
+          <h3>Фильтры</h3>
+          <label class="field">
+            <span>Поиск</span>
+            <input class="input" id="search-input" type="search" placeholder="Номер, имя, телефон, адрес" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Статус</span>
+            <select class="select" id="status-filter">
+              <option value="">Все статусы</option>
+              <option value="new">Новая</option>
+              <option value="in_progress">В работе</option>
+              <option value="waiting_client">Ждём клиента</option>
+              <option value="resolved">Решена</option>
+              <option value="rejected">Отклонена</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Сортировка</span>
+            <select class="select" id="sort-filter">
+              <option value="desc">Сначала новые</option>
+              <option value="asc">Сначала старые</option>
+            </select>
+          </label>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div class="content-head">
+          <div>
+            <h1>Заявки</h1>
+            <p>Гарантийные обращения клиентов и история работы по ним.</p>
+          </div>
+          <div class="export-actions">
+            <a class="btn btn-ghost btn-sm" href="/api/export.csv" id="export-csv">Экспорт CSV</a>
+            <a class="btn btn-ghost btn-sm" href="/api/export.json" id="export-json">Экспорт JSON</a>
+          </div>
+        </div>
+
+        <div id="list-error" class="notice notice-error list-error" hidden></div>
+        <div class="ticket-list" id="ticket-list">
+          <div class="loading">Загружаем заявки…</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="drawer" class="drawer" hidden aria-label="Карточка заявки"></aside>
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

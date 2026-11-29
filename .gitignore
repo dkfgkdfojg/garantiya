@@ -1,0 +1,11 @@
+data/
+.env
+.env.*
+!.env.example
+node_modules/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+backups/
+coverage/
+.DS_Store

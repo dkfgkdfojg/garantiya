@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Гарантийная заявка</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="public-shell">
+    <header class="public-top">
+      <a class="brand" href="#" aria-label="Гарантия">
+        <span class="brand-mark">Г</span>
+        <span>
+          <span class="brand-name">Гарантия</span>
+          <span class="brand-sub">гарантийные заявки</span>
+        </span>
+      </a>
+      <span class="mini-link">Сервис-деск подрядчика</span>
+    </header>
+
+    <div id="loading-state" class="loading">Проверяем ссылку…</div>
+
+    <div id="fatal-state" class="fatal-state" hidden>
+      <div class="eyebrow">Ссылка недоступна</div>
+      <h1>Заявка не открылась</h1>
+      <p class="muted" id="fatal-text">Проверьте адрес или запросите новую ссылку у компании, которая выполняла монтаж.</p>
+    </div>
+
+    <div id="form-state" hidden>
+      <div class="public-hero">
+        <section class="public-intro">
+          <span class="eyebrow">Гарантийное обращение</span>
+          <h1>Расскажите,<br>что случилось.</h1>
+          <p class="lead">Опишите проблему и приложите до пяти фото. Компания увидит заявку, свяжется с вами и зафиксирует ход работы.</p>
+          <ol class="steps">
+            <li><span class="step-num">1</span><span><b>Контакты и адрес.</b> Чтобы мастер знал, куда приехать и с кем связаться.</span></li>
+            <li><span class="step-num">2</span><span><b>Описание проблемы.</b> Что именно не так и когда это появилось.</span></li>
+            <li><span class="step-num">3</span><span><b>Фото.</b> Общий вид и крупный план повреждения.</span></li>
+          </ol>
+          <div class="company-card">
+            <span class="label">Заявку получит</span>
+            <strong id="company-name">Компания</strong>
+            <p>Данные видит только эта компания. Публичная страница не показывает чужие заявки.</p>
+          </div>
+        </section>
+
+        <section class="public-card">
+          <div class="card-head">
+            <div>
+              <h2>Новая заявка</h2>
+              <p class="small muted mt-5">Поля со звёздочкой обязательны.</p>
+            </div>
+            <span class="stamp">Гарантия</span>
+          </div>
+
+          <div id="form-error" class="notice notice-error public-error" hidden></div>
+          <form id="ticket-form" novalidate>
+            <div class="form-grid">
+              <label class="field">
+                <span>Ваше имя *</span>
+                <input class="input" name="client_name" required maxlength="120" minlength="2" autocomplete="name" placeholder="Как к вам обращаться">
+              </label>
+              <label class="field">
+                <span>Телефон *</span>
+                <input class="input" name="phone" required maxlength="40" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00">
+              </label>
+              <label class="field wide">
+                <span>Адрес объекта *</span>
+                <input class="input" name="address" required maxlength="300" minlength="3" autocomplete="street-address" placeholder="Город, улица, дом, квартира">
+              </label>
+              <label class="field">
+                <span>Дата монтажа</span>
+                <input class="input" name="install_date" type="date" min="2000-01-01" max="2100-12-31">
+              </label>
+              <label class="field wide">
+                <span>Что случилось *</span>
+                <textarea class="textarea" name="description" required minlength="10" maxlength="4000" placeholder="Например: после установки окна створка закрывается с усилием, в углу появилась щель."></textarea>
+                <small>До 4000 символов. Чем точнее описание, тем быстрее разберёмся.</small>
+              </label>
+              <div class="field wide honeypot" aria-hidden="true">
+                <label>Не заполняйте это поле
+                  <input name="website" tabindex="-1" autocomplete="off">
+                </label>
+              </div>
+              <div class="photo-box wide">
+                <div class="photo-box-head">
+                  <span class="label">Фото проблемы</span>
+                  <span class="small muted">до 5 файлов, каждый до 5 МБ</span>
+                </div>
+                <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+                <div id="photo-error" class="notice notice-error mt-10" hidden></div>
+                <div id="preview-grid" class="preview-grid"></div>
+              </div>
+            </div>
+
+            <div class="form-foot">
+              <p class="note">Отправляя форму, вы передаёте компании контактные данные и фото только для обработки этой заявки.</p>
+              <button class="btn btn-accent" type="submit" id="submit-btn">Отправить заявку</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <section id="success-state" class="success-card" hidden>
+      <div class="success-mark">✓</div>
+      <span class="eyebrow center">Заявка принята</span>
+      <h2>Спасибо, мы получили обращение.</h2>
+      <p>Компания увидит заявку и свяжется по указанному телефону. Сохраните номер — по нему проще найти обращение.</p>
+      <div class="ticket-number" id="success-number">—</div>
+      <p class="small muted">Статус: <span id="success-status">Новая</span></p>
+      <div class="success-actions">
+        <button class="btn btn-ghost" type="button" id="new-again">Отправить ещё одну</button>
+        <a class="btn btn-soft" href="/">Перейти на главную</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="/new.js"></script>
+</body>
+</html>
