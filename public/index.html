@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Гарантия — кабинет подрядчика</title>
+  <title>Гарантия — диспетчерская выездной службы</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body class="app-body">
-  <div id="boot" class="boot">Загружаем кабинет…</div>
+  <div id="boot" class="boot">Загружаем диспетчерскую…</div>
 
   <section id="login-view" class="login-shell" hidden>
     <div class="login-card">
@@ -18,14 +18,26 @@
           <span class="brand-mark">Г</span>
           <span>
             <span class="brand-name">Гарантия</span>
-            <span class="brand-sub">сервис-деск подрядчика</span>
+            <span class="brand-sub">выездная служба</span>
           </span>
         </a>
-        <h1>Заявки на гарантию<br>под контролем.</h1>
-        <div class="rule"></div>
-        <p>Клиент присылает проблему и фото по ссылке. Компания ведёт статусы, комментарии и историю — без переписок в мессенджерах.</p>
+        <div>
+          <span class="eyebrow">Диспетчерская / смена</span>
+          <h1>Заявки<br>на выезд<br>под контролем.</h1>
+          <div class="rule"></div>
+          <p class="mt-10">Клиент присылает проблему и фото по ссылке. Диспетчер видит адрес, статус и историю — без переписок в мессенджерах.</p>
+        </div>
+        <div class="login-slots" aria-hidden="true">
+          <div class="photo-slot"><span>Фото 01 / объект</span></div>
+          <div class="photo-slot"><span>Фото 02 / узел</span></div>
+        </div>
+        <div class="login-meta">
+          <span>Режим<b>СМЕНА</b></span>
+          <span>Доступ<b>8 часов</b></span>
+        </div>
       </aside>
       <div class="login-form">
+        <span class="eyebrow">Служебный вход</span>
         <h2>Вход в кабинет</h2>
         <p>Доступ только для сотрудников компании.</p>
         <div id="login-error" class="notice notice-error login-error" hidden></div>
@@ -38,7 +50,7 @@
             <span>Пароль</span>
             <input class="input" type="password" name="password" autocomplete="current-password" required maxlength="200" placeholder="••••••••••">
           </label>
-          <button class="btn btn-accent" type="submit" id="login-submit">Войти</button>
+          <button class="btn btn-accent" type="submit" id="login-submit">Войти в смену</button>
         </form>
         <p class="login-foot">Сессия хранится в защищённой cookie и действует 8 часов.</p>
       </div>
@@ -68,7 +80,7 @@
     <main class="app-main">
       <aside class="rail">
         <section class="rail-card">
-          <h3>Сводка</h3>
+          <h3>Сводка смены</h3>
           <div class="stat-grid">
             <div class="stat-card"><b id="stat-open">—</b><span>открытых</span></div>
             <div class="stat-card alert"><b id="stat-overdue">—</b><span>просроченных</span></div>
@@ -91,7 +103,7 @@
         </section>
 
         <section class="rail-card">
-          <h3>Фильтры</h3>
+          <h3>Фильтры наряда</h3>
           <label class="field">
             <span>Поиск</span>
             <input class="input" id="search-input" type="search" placeholder="Номер, имя, телефон, адрес" autocomplete="off">
@@ -120,7 +132,8 @@
       <section class="content">
         <div class="content-head">
           <div>
-            <h1>Заявки</h1>
+            <span class="eyebrow">Диспетчерская / очередь</span>
+            <h1>Заявки на выезд</h1>
             <p>Гарантийные обращения клиентов и история работы по ним.</p>
           </div>
           <div class="export-actions">

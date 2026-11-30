@@ -9,3 +9,4 @@ node_modules/
 backups/
 coverage/
 .DS_Store
+artifacts/
